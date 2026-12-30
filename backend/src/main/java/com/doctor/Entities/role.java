@@ -1,5 +1,5 @@
 package com.doctor.Entities;
 
-public enum role {
+public enum Role {
 	PATIENT, DOCTOR, ADMIN
 }
