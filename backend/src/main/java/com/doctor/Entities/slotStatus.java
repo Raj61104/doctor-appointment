@@ -1,5 +1,5 @@
 package com.doctor.Entities;
 
-public enum slotStatus {
+public enum SlotStatus {
 	 AVAILABLE, BOOKED
 }

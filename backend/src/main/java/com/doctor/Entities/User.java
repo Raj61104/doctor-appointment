@@ -1,8 +1,6 @@
 package com.doctor.Entities;
 
-import java.time.LocalDate;
-
-import javax.management.relation.Role;
+import java.time.LocalDateTime;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -11,6 +9,7 @@ import jakarta.persistence.Enumerated;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.PrePersist;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -30,16 +29,24 @@ public class User {
 	@Column(length = 50, nullable = false)
 	private String name;
 	
-	@Column(length = 30, nullable = false)
+	@Column(length = 30, nullable = false, unique = true)
 	private String email;
 	
 	@Column(length = 50, nullable = false)
 	private String passwordHash;
+	
+	@Column(length = 13, nullable = false, unique = true)
+	private String phoneNo;
 	
 	@Enumerated(EnumType.STRING)
 	@Column(nullable = false)
 	private Role role;
 	
 	@Column(name = "Created_At", nullable = false)
-	private LocalDate createdAt;
+	private LocalDateTime createdAt;
+	
+	@PrePersist
+	public void onCreate() {
+	    this.createdAt = LocalDateTime.now();
+	}
 }
