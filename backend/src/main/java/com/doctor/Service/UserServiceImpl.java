@@ -5,6 +5,8 @@ import java.util.Optional;
 
 import org.springframework.stereotype.Service;
 
+import com.doctor.DTO.UpdateUserDTO;
+import com.doctor.DTO.addDTO;
 import com.doctor.Entities.User;
 import com.doctor.Repository.UserRepository;
 
@@ -42,5 +44,35 @@ public class UserServiceImpl implements UserService{
 		// TODO Auto-generated method stub
 		userRepository.deleteById(Id);
 	}
+
+	@Override
+	public User addUser(addDTO add) {
+	    User user = new User();
+
+	    user.setName(add.name());
+	    user.setEmail(add.email());
+	    user.setPasswordHash(add.password());
+	    user.setPhoneNo(add.phoneNo());
+	    user.setRole(add.role());
+
+	    return userRepository.save(user);
+	}
+	
+	
+	
+	
+
+	public String updateUser(Long userId, UpdateUserDTO dto) {
+
+        User user = userRepository.findById(userId)
+                .orElseThrow(() -> new RuntimeException("User not found"));
+
+        user.setName(dto.name());
+        user.setPhoneNo(dto.phone());
+
+        userRepository.save(user);
+
+        return "User updated successfully";
+    }
 
 }
